@@ -1,0 +1,717 @@
+{
+ "class": "GraphLinksModel",
+ "modelData": {
+  "boxologyId": "6644acd2-2520-4965-b20b-1f9a925f54d8",
+  "boxologyLabel": "DASS Depression Severity Screening",
+  "crispDm": {
+   "projectName": "DASS Depression Severity Screening",
+   "group": "029",
+   "stakeholders": [
+    {
+     "givenName": "Arsenis",
+     "familyName": "Mezentsev"
+    },
+    {
+     "givenName": "Valeriia",
+     "familyName": "Ilzheeva"
+    }
+   ],
+   "datasets": [
+    {
+     "box": "d0",
+     "name": "DASS responses",
+     "url": "https://www.kaggle.com/datasets/lucasgreenwell/depression-anxiety-stress-scales-responses",
+     "description": "Answers to the online DASS-42 questionnaire, together with the Ten Item Personality Inventory (TIPI), a vocabulary check list (VCL) and demographic questions. Open Psychometrics collected the data between 2017 and 2019 from 39,775 people. The file data/data.csv is tab separated.",
+     "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+   ],
+   "profileMetrics": [
+    "rowCount",
+    "missingValues",
+    "distinctValues",
+    "mean"
+   ]
+  }
+ },
+ "nodeDataArray": [
+  {
+   "key": "d0",
+   "name": "Data",
+   "type": "Data",
+   "label": "DASS Responses CSV",
+   "loc": "-175 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p1",
+   "name": "Process",
+   "type": "Process",
+   "label": "Data Ingestion",
+   "loc": "0 0",
+   "shape": "RoundedRectangle",
+   "color": "#e6e6e6",
+   "stroke": "#6b6b6b",
+   "parameter1": 10
+  },
+  {
+   "key": "d1",
+   "name": "Data",
+   "type": "Data",
+   "label": "Raw Responses",
+   "loc": "175 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p2",
+   "name": "Transform",
+   "type": "Transform",
+   "label": "Data Cleaning",
+   "loc": "350 0",
+   "shape": "RoundedRectangle",
+   "color": "#fbf1b0ff",
+   "stroke": "#B8A600",
+   "parameter1": 10
+  },
+  {
+   "key": "d2",
+   "name": "Data",
+   "type": "Data",
+   "label": "Clean Responses",
+   "loc": "525 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p3",
+   "name": "Engineer",
+   "type": "Engineer",
+   "label": "Feature Construction",
+   "loc": "700 0",
+   "shape": "RoundedRectangle",
+   "color": "#f6d6cf",
+   "stroke": "#b85068",
+   "parameter1": 10
+  },
+  {
+   "key": "d3",
+   "name": "Data",
+   "type": "Data",
+   "label": "Feature Table",
+   "loc": "875 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p4",
+   "name": "Transform",
+   "type": "Transform",
+   "label": "Data Split",
+   "loc": "1050 0",
+   "shape": "RoundedRectangle",
+   "color": "#fbf1b0ff",
+   "stroke": "#B8A600",
+   "parameter1": 10
+  },
+  {
+   "key": "d4",
+   "name": "Data",
+   "type": "Data",
+   "label": "Training Data",
+   "loc": "1225 -110",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "d5",
+   "name": "Data",
+   "type": "Data",
+   "label": "Validation Data",
+   "loc": "1225 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "d6",
+   "name": "Data",
+   "type": "Data",
+   "label": "Test Data",
+   "loc": "1225 110",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p5",
+   "name": "Train",
+   "type": "Train",
+   "label": "Model Tuning",
+   "loc": "1400 -170",
+   "shape": "RoundedRectangle",
+   "color": "#ffc2a0",
+   "stroke": "#c05f30",
+   "parameter1": 10
+  },
+  {
+   "key": "d7",
+   "name": "Data",
+   "type": "Data",
+   "label": "Tuning Results",
+   "loc": "1575 -170",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p6",
+   "name": "Train",
+   "type": "Train",
+   "label": "Final Model Training",
+   "loc": "1750 -60",
+   "shape": "RoundedRectangle",
+   "color": "#ffc2a0",
+   "stroke": "#c05f30",
+   "parameter1": 10
+  },
+  {
+   "key": "m1",
+   "name": "Model",
+   "type": "Model",
+   "label": "Severity Model",
+   "loc": "1925 -60",
+   "shape": "Hexagon",
+   "color": "#edd3f3ff",
+   "stroke": "#8B4F8B",
+   "parameter1": 1
+  },
+  {
+   "key": "p7",
+   "name": "Deduce",
+   "type": "Deduce",
+   "label": "Model Evaluation",
+   "loc": "2100 60",
+   "shape": "RoundedRectangle",
+   "color": "#ffcdcd",
+   "stroke": "#4c003bff",
+   "parameter1": 10
+  },
+  {
+   "key": "d8",
+   "name": "Data",
+   "type": "Data",
+   "label": "Test Predictions",
+   "loc": "2275 60",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p8",
+   "name": "Deduce",
+   "type": "Deduce",
+   "label": "Fairness Analysis",
+   "loc": "2450 160",
+   "shape": "RoundedRectangle",
+   "color": "#ffcdcd",
+   "stroke": "#4c003bff",
+   "parameter1": 10
+  },
+  {
+   "key": "d9",
+   "name": "Data",
+   "type": "Data",
+   "label": "Fairness Report",
+   "loc": "2625 160",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p9",
+   "name": "Process",
+   "type": "Process",
+   "label": "Results Report",
+   "loc": "2800 60",
+   "shape": "RoundedRectangle",
+   "color": "#e6e6e6",
+   "stroke": "#6b6b6b",
+   "parameter1": 10
+  },
+  {
+   "key": "bo",
+   "name": "Context",
+   "type": "Context",
+   "label": "Reach users at risk of depression earlier",
+   "loc": "0 330",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "BusinessObjective",
+   "subtext": "An online mental health support platform wants to offer counselling to users with severe or extremely severe depressive symptoms before they ask for help themselves. The model is only used for screening and does not give a diagnosis. A human counsellor handles every contact.",
+   "size": "190 NaN"
+  },
+  {
+   "key": "sc_rec",
+   "name": "Context",
+   "type": "Context",
+   "label": "At least 70% of high-risk users are flagged",
+   "loc": "300 240",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "SuccessCriteria",
+   "subtext": "We take the users with severe or extremely severe depression in the test set and check how many of them the model puts into one of these two levels.",
+   "size": "190 NaN"
+  },
+  {
+   "key": "em_rec",
+   "name": "Context",
+   "type": "Context",
+   "label": "High-risk recall",
+   "loc": "600 240",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "EvaluationMetric",
+   "subtext": "Share of high-risk users in the test set that the model predicts as severe or extremely severe.",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "70",
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "key": "sc_prec",
+   "name": "Context",
+   "type": "Context",
+   "label": "At least 60% of flagged users are really high-risk",
+   "loc": "300 420",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "SuccessCriteria",
+   "subtext": "Counsellors should not spend too much time on users who do not need help. If the model flagged everybody, this value would be only 50.4%.",
+   "size": "190 NaN"
+  },
+  {
+   "key": "em_prec",
+   "name": "Context",
+   "type": "Context",
+   "label": "High-risk precision",
+   "loc": "600 420",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "EvaluationMetric",
+   "subtext": "Share of users predicted as severe or extremely severe who really have one of these levels (test set).",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "60",
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "key": "to",
+   "name": "Context",
+   "type": "Context",
+   "label": "Classify depression severity without depression items",
+   "loc": "0 630",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "TechnicalObjective",
+   "subtext": "We predict the five DASS-42 depression levels (normal, mild, moderate, severe, extremely severe) from personality (TIPI), vocabulary (VCL) and demographic attributes. We do not use the 14 depression items, because the target is calculated from them.",
+   "size": "190 NaN"
+  },
+  {
+   "key": "sc_f1",
+   "name": "Context",
+   "type": "Context",
+   "label": "Macro F1 of at least 0.30 on the test set",
+   "loc": "300 540",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "SuccessCriteria",
+   "subtext": "We use the macro average, so small classes like mild count as much as the big ones.",
+   "size": "190 NaN"
+  },
+  {
+   "key": "em_f1",
+   "name": "Context",
+   "type": "Context",
+   "label": "Macro F1",
+   "loc": "600 540",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "EvaluationMetric",
+   "subtext": "Simple mean of the F1 scores of the five classes on the test set.",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "0.30",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "key": "sc_acc",
+   "name": "Context",
+   "type": "Context",
+   "label": "Accuracy clearly above the majority baseline",
+   "loc": "300 720",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "SuccessCriteria",
+   "subtext": "If we always predict the largest class (extremely severe), we get 34.1%.",
+   "size": "190 NaN"
+  },
+  {
+   "key": "em_acc",
+   "name": "Context",
+   "type": "Context",
+   "label": "Accuracy",
+   "loc": "600 720",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "EvaluationMetric",
+   "subtext": "Share of test users whose severity level is predicted correctly.",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "40",
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "key": "rk1",
+   "name": "Risk",
+   "type": "Risk",
+   "label": "Unequal performance for men and women",
+   "loc": "0 930",
+   "shape": "Rectangle",
+   "color": "#fff3e0",
+   "stroke": "#fb8c00",
+   "category": "beamCard",
+   "subtext": "Men are only about 22% of the respondents, so the model may miss at-risk men more often.",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#impact",
+     "label": "impact",
+     "datatype": "xsd:string",
+     "value": "High"
+    },
+    {
+     "iri": "http://w3id.org/beam/core#likelihood",
+     "label": "likelihood",
+     "datatype": "xsd:string",
+     "value": "Medium"
+    }
+   ]
+  },
+  {
+   "key": "sc_gap",
+   "name": "Context",
+   "type": "Context",
+   "label": "High-risk recall gap between men and women of at most 10 percentage points",
+   "loc": "300 930",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "SuccessCriteria",
+   "subtext": "We check this on the test set in the fairness analysis.",
+   "size": "190 NaN"
+  },
+  {
+   "key": "em_gap",
+   "name": "Context",
+   "type": "Context",
+   "label": "High-risk recall gap (gender)",
+   "loc": "600 930",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "EvaluationMetric",
+   "subtext": "Absolute difference in high-risk recall between men and women, in percentage points.",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "10",
+     "unit": "%",
+     "op": "<="
+    }
+   ]
+  },
+  {
+   "key": "rk2",
+   "name": "Risk",
+   "type": "Risk",
+   "label": "Severe cases predicted as normal",
+   "loc": "0 1130",
+   "shape": "Rectangle",
+   "color": "#fff3e0",
+   "stroke": "#fb8c00",
+   "category": "beamCard",
+   "subtext": "If a user with severe symptoms is predicted as normal, the platform does not offer any support, and the user may feel falsely reassured. This is the most harmful error.",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#impact",
+     "label": "impact",
+     "datatype": "xsd:string",
+     "value": "High"
+    },
+    {
+     "iri": "http://w3id.org/beam/core#likelihood",
+     "label": "likelihood",
+     "datatype": "xsd:string",
+     "value": "Medium"
+    }
+   ]
+  },
+  {
+   "key": "sc_miss",
+   "name": "Context",
+   "type": "Context",
+   "label": "At most 10% of high-risk users are predicted as normal",
+   "loc": "300 1130",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "SuccessCriteria",
+   "subtext": "We check this on the test set.",
+   "size": "190 NaN"
+  },
+  {
+   "key": "em_miss",
+   "name": "Context",
+   "type": "Context",
+   "label": "Missed severe cases",
+   "loc": "600 1130",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "contextType": "EvaluationMetric",
+   "subtext": "Share of truly high-risk test users predicted as normal.",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "10",
+     "unit": "%",
+     "op": "<="
+    }
+   ]
+  }
+ ],
+ "linkDataArray": [
+  {
+   "from": "d0",
+   "to": "p1"
+  },
+  {
+   "from": "p1",
+   "to": "d1"
+  },
+  {
+   "from": "d1",
+   "to": "p2"
+  },
+  {
+   "from": "p2",
+   "to": "d2"
+  },
+  {
+   "from": "d2",
+   "to": "p3"
+  },
+  {
+   "from": "p3",
+   "to": "d3"
+  },
+  {
+   "from": "d3",
+   "to": "p4"
+  },
+  {
+   "from": "p4",
+   "to": "d4"
+  },
+  {
+   "from": "p4",
+   "to": "d5"
+  },
+  {
+   "from": "p4",
+   "to": "d6"
+  },
+  {
+   "from": "d4",
+   "to": "p5"
+  },
+  {
+   "from": "d5",
+   "to": "p5"
+  },
+  {
+   "from": "p5",
+   "to": "d7"
+  },
+  {
+   "from": "d4",
+   "to": "p6"
+  },
+  {
+   "from": "d5",
+   "to": "p6"
+  },
+  {
+   "from": "d7",
+   "to": "p6"
+  },
+  {
+   "from": "p6",
+   "to": "m1"
+  },
+  {
+   "from": "m1",
+   "to": "p7"
+  },
+  {
+   "from": "d6",
+   "to": "p7"
+  },
+  {
+   "from": "p7",
+   "to": "d8"
+  },
+  {
+   "from": "d8",
+   "to": "p8"
+  },
+  {
+   "from": "p8",
+   "to": "d9"
+  },
+  {
+   "from": "d8",
+   "to": "p9"
+  },
+  {
+   "from": "d9",
+   "to": "p9"
+  },
+  {
+   "from": "bo",
+   "to": "sc_rec",
+   "category": "annotation"
+  },
+  {
+   "from": "sc_rec",
+   "to": "em_rec",
+   "category": "annotation"
+  },
+  {
+   "from": "bo",
+   "to": "sc_prec",
+   "category": "annotation"
+  },
+  {
+   "from": "sc_prec",
+   "to": "em_prec",
+   "category": "annotation"
+  },
+  {
+   "from": "to",
+   "to": "bo",
+   "category": "annotation"
+  },
+  {
+   "from": "to",
+   "to": "sc_f1",
+   "category": "annotation"
+  },
+  {
+   "from": "sc_f1",
+   "to": "em_f1",
+   "category": "annotation"
+  },
+  {
+   "from": "to",
+   "to": "sc_acc",
+   "category": "annotation"
+  },
+  {
+   "from": "sc_acc",
+   "to": "em_acc",
+   "category": "annotation"
+  },
+  {
+   "from": "rk1",
+   "to": "sc_gap",
+   "category": "annotation"
+  },
+  {
+   "from": "sc_gap",
+   "to": "em_gap",
+   "category": "annotation"
+  },
+  {
+   "from": "rk2",
+   "to": "sc_miss",
+   "category": "annotation"
+  },
+  {
+   "from": "sc_miss",
+   "to": "em_miss",
+   "category": "annotation"
+  }
+ ]
+}
