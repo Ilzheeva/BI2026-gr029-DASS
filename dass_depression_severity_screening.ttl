@@ -150,7 +150,7 @@ res:dassResponsesCSV a beam:Data,
         sc:Dataset ;
     rdfs:label "DASS Responses CSV"@en ;
     beam:usedBy res:dataIngestion ;
-    sc:description "Answers to the online DASS-42 questionnaire, together with the Ten Item Personality Inventory (TIPI), a vocabulary check list (VCL) and demographic questions. Open Psychometrics collected the data between 2017 and 2019 from 39,775 people. The file data/data.csv is tab separated."@en ;
+    sc:description "Answers to the online DASS-42 questionnaire, together with the Ten Item Personality Inventory (TIPI), a vocabulary check list (VCL) and demographic questions. Open Psychometrics collected the data between 2017 and 2019 from 39,775 people. The file is tab separated. In the original archive it is called data.csv. We renamed it to data/data.tsv so that it is read with the right separator."@en ;
     sc:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
     sc:name "DASS responses"@en ;
     sc:url <https://www.kaggle.com/datasets/lucasgreenwell/depression-anxiety-stress-scales-responses> .
