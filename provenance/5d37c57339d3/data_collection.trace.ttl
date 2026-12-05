@@ -1,0 +1,734 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr029/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_5d37c57339d3_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-05T19:52:49+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-05T19:52:49+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:valeriia_ilzheeva, res:exec_5d37c57339d3_environment ;
+    prov:used res:exec_5d37c57339d3_dassResponsesCSV_file .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "data.tsv" ;
+    sc:contentSize "20780183 B" ;
+    sc:sha256 "f1fa8d6508499e9e0ac32efaf08a4e5540729f9529734a3c5e804f6aec1a2d47" ;
+    sc:encodingFormat "text/tab-separated-values" ;
+    cr:recordSet res:exec_5d37c57339d3_dassResponsesCSV_file_records ;
+    rdfs:comment "The data comes from an online version of the Depression Anxiety Stress Scales (DASS-42) on openpsychometrics.org. It was collected between 2017 and 2019. We downloaded it from Kaggle (license ODbL). The codebook with all questions and answer codes is in data/codebook.txt."@en ;
+    rdfs:comment "The test was open to anyone, and people took it to get their own result. So the respondents chose themselves (self-selection), and they are not a random sample of any population."@en ;
+    rdfs:comment "Only people who agreed to a research survey at the end and answered yes to the question whether their answers were accurate and may be used for research are in the data. The data is anonymous."@en .
+
+res:dassResponsesCSV
+    sc:distribution res:exec_5d37c57339d3_dassResponsesCSV_file .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_records
+    a cr:RecordSet ;
+    cr:field res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q1A_1, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q1I_2, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q1E_3, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q2A_4, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q2I_5, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q2E_6, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q3A_7, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q3I_8, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q3E_9, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q4A_10, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q4I_11, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q4E_12, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q5A_13, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q5I_14, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q5E_15, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q6A_16, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q6I_17, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q6E_18, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q7A_19, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q7I_20, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q7E_21, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q8A_22, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q8I_23, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q8E_24, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q9A_25, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q9I_26, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q9E_27, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q10A_28, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q10I_29, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q10E_30, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q11A_31, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q11I_32, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q11E_33, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q12A_34, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q12I_35, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q12E_36, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q13A_37, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q13I_38, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q13E_39, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q14A_40, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q14I_41, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q14E_42, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q15A_43, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q15I_44, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q15E_45, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q16A_46, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q16I_47, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q16E_48, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q17A_49, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q17I_50, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q17E_51, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q18A_52, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q18I_53, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q18E_54, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q19A_55, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q19I_56, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q19E_57, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q20A_58, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q20I_59, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q20E_60, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q21A_61, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q21I_62, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q21E_63, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q22A_64, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q22I_65, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q22E_66, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q23A_67, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q23I_68, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q23E_69, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q24A_70, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q24I_71, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q24E_72, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q25A_73, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q25I_74, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q25E_75, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q26A_76, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q26I_77, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q26E_78, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q27A_79, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q27I_80, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q27E_81, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q28A_82, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q28I_83, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q28E_84, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q29A_85, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q29I_86, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q29E_87, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q30A_88, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q30I_89, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q30E_90, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q31A_91, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q31I_92, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q31E_93, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q32A_94, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q32I_95, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q32E_96, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q33A_97, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q33I_98, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q33E_99, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q34A_100, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q34I_101, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q34E_102, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q35A_103, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q35I_104, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q35E_105, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q36A_106, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q36I_107, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q36E_108, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q37A_109, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q37I_110, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q37E_111, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q38A_112, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q38I_113, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q38E_114, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q39A_115, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q39I_116, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q39E_117, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q40A_118, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q40I_119, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q40E_120, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q41A_121, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q41I_122, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q41E_123, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q42A_124, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q42I_125, res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q42E_126, res:exec_5d37c57339d3_dassResponsesCSV_file_field_country_127, res:exec_5d37c57339d3_dassResponsesCSV_file_field_source_128, res:exec_5d37c57339d3_dassResponsesCSV_file_field_introelapse_129, res:exec_5d37c57339d3_dassResponsesCSV_file_field_testelapse_130, res:exec_5d37c57339d3_dassResponsesCSV_file_field_surveyelapse_131, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI1_132, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI2_133, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI3_134, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI4_135, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI5_136, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI6_137, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI7_138, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI8_139, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI9_140, res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI10_141, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL1_142, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL2_143, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL3_144, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL4_145, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL5_146, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL6_147, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL7_148, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL8_149, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL9_150, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL10_151, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL11_152, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL12_153, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL13_154, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL14_155, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL15_156, res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL16_157, res:exec_5d37c57339d3_dassResponsesCSV_file_field_education_158, res:exec_5d37c57339d3_dassResponsesCSV_file_field_urban_159, res:exec_5d37c57339d3_dassResponsesCSV_file_field_gender_160, res:exec_5d37c57339d3_dassResponsesCSV_file_field_engnat_161, res:exec_5d37c57339d3_dassResponsesCSV_file_field_age_162, res:exec_5d37c57339d3_dassResponsesCSV_file_field_screensize_163, res:exec_5d37c57339d3_dassResponsesCSV_file_field_uniquenetworklocation_164, res:exec_5d37c57339d3_dassResponsesCSV_file_field_hand_165, res:exec_5d37c57339d3_dassResponsesCSV_file_field_religion_166, res:exec_5d37c57339d3_dassResponsesCSV_file_field_orientation_167, res:exec_5d37c57339d3_dassResponsesCSV_file_field_race_168, res:exec_5d37c57339d3_dassResponsesCSV_file_field_voted_169, res:exec_5d37c57339d3_dassResponsesCSV_file_field_married_170, res:exec_5d37c57339d3_dassResponsesCSV_file_field_familysize_171, res:exec_5d37c57339d3_dassResponsesCSV_file_field_major_172 .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q1A_1
+    a cr:Field ;
+    sc:name "Q1A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q1I_2
+    a cr:Field ;
+    sc:name "Q1I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q1E_3
+    a cr:Field ;
+    sc:name "Q1E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q2A_4
+    a cr:Field ;
+    sc:name "Q2A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q2I_5
+    a cr:Field ;
+    sc:name "Q2I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q2E_6
+    a cr:Field ;
+    sc:name "Q2E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q3A_7
+    a cr:Field ;
+    sc:name "Q3A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q3I_8
+    a cr:Field ;
+    sc:name "Q3I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q3E_9
+    a cr:Field ;
+    sc:name "Q3E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q4A_10
+    a cr:Field ;
+    sc:name "Q4A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q4I_11
+    a cr:Field ;
+    sc:name "Q4I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q4E_12
+    a cr:Field ;
+    sc:name "Q4E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q5A_13
+    a cr:Field ;
+    sc:name "Q5A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q5I_14
+    a cr:Field ;
+    sc:name "Q5I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q5E_15
+    a cr:Field ;
+    sc:name "Q5E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q6A_16
+    a cr:Field ;
+    sc:name "Q6A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q6I_17
+    a cr:Field ;
+    sc:name "Q6I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q6E_18
+    a cr:Field ;
+    sc:name "Q6E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q7A_19
+    a cr:Field ;
+    sc:name "Q7A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q7I_20
+    a cr:Field ;
+    sc:name "Q7I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q7E_21
+    a cr:Field ;
+    sc:name "Q7E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q8A_22
+    a cr:Field ;
+    sc:name "Q8A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q8I_23
+    a cr:Field ;
+    sc:name "Q8I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q8E_24
+    a cr:Field ;
+    sc:name "Q8E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q9A_25
+    a cr:Field ;
+    sc:name "Q9A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q9I_26
+    a cr:Field ;
+    sc:name "Q9I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q9E_27
+    a cr:Field ;
+    sc:name "Q9E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q10A_28
+    a cr:Field ;
+    sc:name "Q10A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q10I_29
+    a cr:Field ;
+    sc:name "Q10I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q10E_30
+    a cr:Field ;
+    sc:name "Q10E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q11A_31
+    a cr:Field ;
+    sc:name "Q11A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q11I_32
+    a cr:Field ;
+    sc:name "Q11I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q11E_33
+    a cr:Field ;
+    sc:name "Q11E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q12A_34
+    a cr:Field ;
+    sc:name "Q12A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q12I_35
+    a cr:Field ;
+    sc:name "Q12I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q12E_36
+    a cr:Field ;
+    sc:name "Q12E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q13A_37
+    a cr:Field ;
+    sc:name "Q13A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q13I_38
+    a cr:Field ;
+    sc:name "Q13I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q13E_39
+    a cr:Field ;
+    sc:name "Q13E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q14A_40
+    a cr:Field ;
+    sc:name "Q14A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q14I_41
+    a cr:Field ;
+    sc:name "Q14I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q14E_42
+    a cr:Field ;
+    sc:name "Q14E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q15A_43
+    a cr:Field ;
+    sc:name "Q15A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q15I_44
+    a cr:Field ;
+    sc:name "Q15I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q15E_45
+    a cr:Field ;
+    sc:name "Q15E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q16A_46
+    a cr:Field ;
+    sc:name "Q16A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q16I_47
+    a cr:Field ;
+    sc:name "Q16I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q16E_48
+    a cr:Field ;
+    sc:name "Q16E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q17A_49
+    a cr:Field ;
+    sc:name "Q17A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q17I_50
+    a cr:Field ;
+    sc:name "Q17I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q17E_51
+    a cr:Field ;
+    sc:name "Q17E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q18A_52
+    a cr:Field ;
+    sc:name "Q18A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q18I_53
+    a cr:Field ;
+    sc:name "Q18I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q18E_54
+    a cr:Field ;
+    sc:name "Q18E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q19A_55
+    a cr:Field ;
+    sc:name "Q19A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q19I_56
+    a cr:Field ;
+    sc:name "Q19I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q19E_57
+    a cr:Field ;
+    sc:name "Q19E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q20A_58
+    a cr:Field ;
+    sc:name "Q20A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q20I_59
+    a cr:Field ;
+    sc:name "Q20I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q20E_60
+    a cr:Field ;
+    sc:name "Q20E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q21A_61
+    a cr:Field ;
+    sc:name "Q21A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q21I_62
+    a cr:Field ;
+    sc:name "Q21I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q21E_63
+    a cr:Field ;
+    sc:name "Q21E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q22A_64
+    a cr:Field ;
+    sc:name "Q22A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q22I_65
+    a cr:Field ;
+    sc:name "Q22I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q22E_66
+    a cr:Field ;
+    sc:name "Q22E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q23A_67
+    a cr:Field ;
+    sc:name "Q23A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q23I_68
+    a cr:Field ;
+    sc:name "Q23I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q23E_69
+    a cr:Field ;
+    sc:name "Q23E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q24A_70
+    a cr:Field ;
+    sc:name "Q24A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q24I_71
+    a cr:Field ;
+    sc:name "Q24I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q24E_72
+    a cr:Field ;
+    sc:name "Q24E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q25A_73
+    a cr:Field ;
+    sc:name "Q25A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q25I_74
+    a cr:Field ;
+    sc:name "Q25I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q25E_75
+    a cr:Field ;
+    sc:name "Q25E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q26A_76
+    a cr:Field ;
+    sc:name "Q26A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q26I_77
+    a cr:Field ;
+    sc:name "Q26I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q26E_78
+    a cr:Field ;
+    sc:name "Q26E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q27A_79
+    a cr:Field ;
+    sc:name "Q27A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q27I_80
+    a cr:Field ;
+    sc:name "Q27I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q27E_81
+    a cr:Field ;
+    sc:name "Q27E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q28A_82
+    a cr:Field ;
+    sc:name "Q28A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q28I_83
+    a cr:Field ;
+    sc:name "Q28I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q28E_84
+    a cr:Field ;
+    sc:name "Q28E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q29A_85
+    a cr:Field ;
+    sc:name "Q29A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q29I_86
+    a cr:Field ;
+    sc:name "Q29I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q29E_87
+    a cr:Field ;
+    sc:name "Q29E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q30A_88
+    a cr:Field ;
+    sc:name "Q30A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q30I_89
+    a cr:Field ;
+    sc:name "Q30I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q30E_90
+    a cr:Field ;
+    sc:name "Q30E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q31A_91
+    a cr:Field ;
+    sc:name "Q31A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q31I_92
+    a cr:Field ;
+    sc:name "Q31I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q31E_93
+    a cr:Field ;
+    sc:name "Q31E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q32A_94
+    a cr:Field ;
+    sc:name "Q32A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q32I_95
+    a cr:Field ;
+    sc:name "Q32I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q32E_96
+    a cr:Field ;
+    sc:name "Q32E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q33A_97
+    a cr:Field ;
+    sc:name "Q33A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q33I_98
+    a cr:Field ;
+    sc:name "Q33I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q33E_99
+    a cr:Field ;
+    sc:name "Q33E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q34A_100
+    a cr:Field ;
+    sc:name "Q34A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q34I_101
+    a cr:Field ;
+    sc:name "Q34I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q34E_102
+    a cr:Field ;
+    sc:name "Q34E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q35A_103
+    a cr:Field ;
+    sc:name "Q35A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q35I_104
+    a cr:Field ;
+    sc:name "Q35I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q35E_105
+    a cr:Field ;
+    sc:name "Q35E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q36A_106
+    a cr:Field ;
+    sc:name "Q36A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q36I_107
+    a cr:Field ;
+    sc:name "Q36I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q36E_108
+    a cr:Field ;
+    sc:name "Q36E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q37A_109
+    a cr:Field ;
+    sc:name "Q37A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q37I_110
+    a cr:Field ;
+    sc:name "Q37I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q37E_111
+    a cr:Field ;
+    sc:name "Q37E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q38A_112
+    a cr:Field ;
+    sc:name "Q38A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q38I_113
+    a cr:Field ;
+    sc:name "Q38I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q38E_114
+    a cr:Field ;
+    sc:name "Q38E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q39A_115
+    a cr:Field ;
+    sc:name "Q39A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q39I_116
+    a cr:Field ;
+    sc:name "Q39I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q39E_117
+    a cr:Field ;
+    sc:name "Q39E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q40A_118
+    a cr:Field ;
+    sc:name "Q40A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q40I_119
+    a cr:Field ;
+    sc:name "Q40I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q40E_120
+    a cr:Field ;
+    sc:name "Q40E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q41A_121
+    a cr:Field ;
+    sc:name "Q41A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q41I_122
+    a cr:Field ;
+    sc:name "Q41I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q41E_123
+    a cr:Field ;
+    sc:name "Q41E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q42A_124
+    a cr:Field ;
+    sc:name "Q42A" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q42I_125
+    a cr:Field ;
+    sc:name "Q42I" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_Q42E_126
+    a cr:Field ;
+    sc:name "Q42E" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_country_127
+    a cr:Field ;
+    sc:name "country" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_source_128
+    a cr:Field ;
+    sc:name "source" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_introelapse_129
+    a cr:Field ;
+    sc:name "introelapse" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_testelapse_130
+    a cr:Field ;
+    sc:name "testelapse" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_surveyelapse_131
+    a cr:Field ;
+    sc:name "surveyelapse" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI1_132
+    a cr:Field ;
+    sc:name "TIPI1" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI2_133
+    a cr:Field ;
+    sc:name "TIPI2" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI3_134
+    a cr:Field ;
+    sc:name "TIPI3" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI4_135
+    a cr:Field ;
+    sc:name "TIPI4" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI5_136
+    a cr:Field ;
+    sc:name "TIPI5" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI6_137
+    a cr:Field ;
+    sc:name "TIPI6" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI7_138
+    a cr:Field ;
+    sc:name "TIPI7" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI8_139
+    a cr:Field ;
+    sc:name "TIPI8" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI9_140
+    a cr:Field ;
+    sc:name "TIPI9" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_TIPI10_141
+    a cr:Field ;
+    sc:name "TIPI10" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL1_142
+    a cr:Field ;
+    sc:name "VCL1" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL2_143
+    a cr:Field ;
+    sc:name "VCL2" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL3_144
+    a cr:Field ;
+    sc:name "VCL3" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL4_145
+    a cr:Field ;
+    sc:name "VCL4" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL5_146
+    a cr:Field ;
+    sc:name "VCL5" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL6_147
+    a cr:Field ;
+    sc:name "VCL6" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL7_148
+    a cr:Field ;
+    sc:name "VCL7" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL8_149
+    a cr:Field ;
+    sc:name "VCL8" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL9_150
+    a cr:Field ;
+    sc:name "VCL9" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL10_151
+    a cr:Field ;
+    sc:name "VCL10" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL11_152
+    a cr:Field ;
+    sc:name "VCL11" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL12_153
+    a cr:Field ;
+    sc:name "VCL12" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL13_154
+    a cr:Field ;
+    sc:name "VCL13" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL14_155
+    a cr:Field ;
+    sc:name "VCL14" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL15_156
+    a cr:Field ;
+    sc:name "VCL15" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_VCL16_157
+    a cr:Field ;
+    sc:name "VCL16" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_education_158
+    a cr:Field ;
+    sc:name "education" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_urban_159
+    a cr:Field ;
+    sc:name "urban" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_gender_160
+    a cr:Field ;
+    sc:name "gender" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_engnat_161
+    a cr:Field ;
+    sc:name "engnat" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_age_162
+    a cr:Field ;
+    sc:name "age" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_screensize_163
+    a cr:Field ;
+    sc:name "screensize" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_uniquenetworklocation_164
+    a cr:Field ;
+    sc:name "uniquenetworklocation" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_hand_165
+    a cr:Field ;
+    sc:name "hand" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_religion_166
+    a cr:Field ;
+    sc:name "religion" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_orientation_167
+    a cr:Field ;
+    sc:name "orientation" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_race_168
+    a cr:Field ;
+    sc:name "race" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_voted_169
+    a cr:Field ;
+    sc:name "voted" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_married_170
+    a cr:Field ;
+    sc:name "married" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_familysize_171
+    a cr:Field ;
+    sc:name "familysize" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_field_major_172
+    a cr:Field ;
+    sc:name "major" .
+
+res:exec_5d37c57339d3_dassResponsesCSV_file_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_5d37c57339d3_dassResponsesCSV_file_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "39775"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_5d37c57339d3_data_collection .
+
