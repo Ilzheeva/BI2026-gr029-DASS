@@ -1,0 +1,267 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr029/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "DASS Depression Severity Screening"@en ;
+    beam:hasBusinessObjective res:reachUsersAtRiskOfDepressionEarlier ;
+    beam:hasStakeholder res:arsenis_mezentsev,
+        res:valeriia_ilzheeva ;
+    beam:hasSystem res:bi2025_pipeline .
+
+res:accuracy a beam:EvaluationMetric ;
+    rdfs:label "Accuracy"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 40.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of test users whose severity level is predicted correctly."@en .
+
+res:accuracyClearlyAboveTheMajorityBaseline a beam:SuccessCriteria ;
+    rdfs:label "Accuracy clearly above the majority baseline"@en ;
+    beam:evaluationMetric res:accuracy ;
+    rdfs:comment "If we always predict the largest class (extremely severe), we get 34.1%."@en .
+
+res:arsenis_mezentsev a beam:Stakeholder ;
+    foaf:familyName "Mezentsev" ;
+    foaf:givenName "Arsenis" .
+
+res:atLeast60OfFlaggedUsersAreReallyHighRisk a beam:SuccessCriteria ;
+    rdfs:label "At least 60% of flagged users are really high-risk"@en ;
+    beam:evaluationMetric res:highRiskPrecision ;
+    rdfs:comment "Counsellors should not spend too much time on users who do not need help. If the model flagged everybody, this value would be only 50.4%."@en .
+
+res:atLeast70OfHighRiskUsersAreFlagged a beam:SuccessCriteria ;
+    rdfs:label "At least 70% of high-risk users are flagged"@en ;
+    beam:evaluationMetric res:highRiskRecall ;
+    rdfs:comment "We take the users with severe or extremely severe depression in the test set and check how many of them the model puts into one of these two levels."@en .
+
+res:atMost10OfHighRiskUsersArePredictedAsNormal a beam:SuccessCriteria ;
+    rdfs:label "At most 10% of high-risk users are predicted as normal"@en ;
+    beam:evaluationMetric res:missedSevereCases ;
+    rdfs:comment "We check this on the test set."@en .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "DASS"@en ;
+    beam:hasData res:cleanResponses,
+        res:dassResponsesCSV,
+        res:fairnessReport,
+        res:featureTable,
+        res:rawResponses,
+        res:testData,
+        res:testPredictions,
+        res:trainingData,
+        res:tuningResults,
+        res:validationData ;
+    beam:hasModel res:severityModel ;
+    beam:hasProcess res:dataCleaning,
+        res:dataIngestion,
+        res:dataSplit,
+        res:fairnessAnalysis,
+        res:featureConstruction,
+        res:finalModelTraining,
+        res:modelEvaluation,
+        res:modelTuning,
+        res:resultsReport ;
+    beam:hasTechnicalObjective res:classifyDepressionSeverityWithoutDepressionItems ;
+    beam:hasTechnicalRisk res:severeCasesPredictedAsNormal,
+        res:unequalPerformanceForMenAndWomen ;
+    beam:profileMetric beam:distinctValues,
+        beam:mean,
+        beam:missingValues,
+        beam:rowCount .
+
+res:classifyDepressionSeverityWithoutDepressionItems a beam:TechnicalObjective ;
+    rdfs:label "Classify depression severity without depression items"@en ;
+    beam:contributesTo res:reachUsersAtRiskOfDepressionEarlier ;
+    beam:successCriteria res:accuracyClearlyAboveTheMajorityBaseline,
+        res:macroF1OfAtLeast030OnTheTestSet ;
+    rdfs:comment "We predict the five DASS-42 depression levels (normal, mild, moderate, severe, extremely severe) from personality (TIPI), vocabulary (VCL) and demographic attributes. We do not use the 14 depression items, because the target is calculated from them."@en .
+
+res:highRiskPrecision a beam:EvaluationMetric ;
+    rdfs:label "High-risk precision"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 60.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of users predicted as severe or extremely severe who really have one of these levels (test set)."@en .
+
+res:highRiskRecall a beam:EvaluationMetric ;
+    rdfs:label "High-risk recall"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 70.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of high-risk users in the test set that the model predicts as severe or extremely severe."@en .
+
+res:highRiskRecallGapBetweenMenAndWomenOfAtMost10PercentagePoints a beam:SuccessCriteria ;
+    rdfs:label "High-risk recall gap between men and women of at most 10 percentage points"@en ;
+    beam:evaluationMetric res:highRiskRecallGapGender ;
+    rdfs:comment "We check this on the test set in the fairness analysis."@en .
+
+res:highRiskRecallGapGender a beam:EvaluationMetric ;
+    rdfs:label "High-risk recall gap (gender)"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 10.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Absolute difference in high-risk recall between men and women, in percentage points."@en .
+
+res:macroF1 a beam:EvaluationMetric ;
+    rdfs:label "Macro F1"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 0.30 ;
+            qudt:unit unit:UNITLESS ] ;
+    rdfs:comment "Simple mean of the F1 scores of the five classes on the test set."@en .
+
+res:macroF1OfAtLeast030OnTheTestSet a beam:SuccessCriteria ;
+    rdfs:label "Macro F1 of at least 0.30 on the test set"@en ;
+    beam:evaluationMetric res:macroF1 ;
+    rdfs:comment "We use the macro average, so small classes like mild count as much as the big ones."@en .
+
+res:missedSevereCases a beam:EvaluationMetric ;
+    rdfs:label "Missed severe cases"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 10.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of truly high-risk test users predicted as normal."@en .
+
+res:severeCasesPredictedAsNormal a beamr:Risk ;
+    rdfs:label "Severe cases predicted as normal"@en ;
+    beam:impact "High" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:atMost10OfHighRiskUsersArePredictedAsNormal ;
+    rdfs:comment "If a user with severe symptoms is predicted as normal, the platform does not offer any support, and the user may feel falsely reassured. This is the most harmful error."@en .
+
+res:unequalPerformanceForMenAndWomen a beamr:Risk ;
+    rdfs:label "Unequal performance for men and women"@en ;
+    beam:impact "High" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:highRiskRecallGapBetweenMenAndWomenOfAtMost10PercentagePoints ;
+    rdfs:comment "Men are only about 22% of the respondents, so the model may miss at-risk men more often."@en .
+
+res:valeriia_ilzheeva a beam:Stakeholder ;
+    foaf:familyName "Ilzheeva" ;
+    foaf:givenName "Valeriia" .
+
+res:dassResponsesCSV a beam:Data,
+        sc:Dataset ;
+    rdfs:label "DASS Responses CSV"@en ;
+    beam:usedBy res:dataIngestion ;
+    sc:description "Answers to the online DASS-42 questionnaire, together with the Ten Item Personality Inventory (TIPI), a vocabulary check list (VCL) and demographic questions. Open Psychometrics collected the data between 2017 and 2019 from 39,775 people. The file data/data.csv is tab separated."@en ;
+    sc:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
+    sc:name "DASS responses"@en ;
+    sc:url <https://www.kaggle.com/datasets/lucasgreenwell/depression-anxiety-stress-scales-responses> .
+
+res:reachUsersAtRiskOfDepressionEarlier a beam:BusinessObjective ;
+    rdfs:label "Reach users at risk of depression earlier"@en ;
+    beam:successCriteria res:atLeast60OfFlaggedUsersAreReallyHighRisk,
+        res:atLeast70OfHighRiskUsersAreFlagged ;
+    rdfs:comment "An online mental health support platform wants to offer counselling to users with severe or extremely severe depressive symptoms before they ask for help themselves. The model is only used for screening and does not give a diagnosis. A human counsellor handles every contact."@en .
+
+res:cleanResponses a beam:Data ;
+    rdfs:label "Clean Responses"@en ;
+    beam:producedBy res:dataCleaning ;
+    beam:usedBy res:featureConstruction .
+
+res:dataCleaning a beam:Transform ;
+    rdfs:label "Data Cleaning"@en ;
+    beam:produce res:cleanResponses ;
+    beam:use res:rawResponses .
+
+res:dataIngestion a beam:Process ;
+    rdfs:label "Data Ingestion"@en ;
+    beam:produce res:rawResponses ;
+    beam:use res:dassResponsesCSV .
+
+res:fairnessAnalysis a beam:Infer ;
+    rdfs:label "Fairness Analysis"@en ;
+    beam:produce res:fairnessReport ;
+    beam:use res:testPredictions .
+
+res:fairnessReport a beam:Data ;
+    rdfs:label "Fairness Report"@en ;
+    beam:producedBy res:fairnessAnalysis ;
+    beam:usedBy res:resultsReport .
+
+res:featureConstruction a beam:Engineer ;
+    rdfs:label "Feature Construction"@en ;
+    beam:produce res:featureTable ;
+    beam:use res:cleanResponses .
+
+res:featureTable a beam:Data ;
+    rdfs:label "Feature Table"@en ;
+    beam:producedBy res:featureConstruction ;
+    beam:usedBy res:dataSplit .
+
+res:rawResponses a beam:Data ;
+    rdfs:label "Raw Responses"@en ;
+    beam:producedBy res:dataIngestion ;
+    beam:usedBy res:dataCleaning .
+
+res:resultsReport a beam:Process ;
+    rdfs:label "Results Report"@en ;
+    beam:use res:fairnessReport,
+        res:testPredictions .
+
+res:severityModel a beam:Model ;
+    rdfs:label "Severity Model"@en ;
+    beam:producedBy res:finalModelTraining ;
+    beam:usedBy res:modelEvaluation .
+
+res:testData a beam:Data ;
+    rdfs:label "Test Data"@en ;
+    beam:producedBy res:dataSplit ;
+    beam:usedBy res:modelEvaluation .
+
+res:tuningResults a beam:Data ;
+    rdfs:label "Tuning Results"@en ;
+    beam:producedBy res:modelTuning ;
+    beam:usedBy res:finalModelTraining .
+
+res:modelEvaluation a beam:Infer ;
+    rdfs:label "Model Evaluation"@en ;
+    beam:produce res:testPredictions ;
+    beam:use res:severityModel,
+        res:testData .
+
+res:modelTuning a beam:Train ;
+    rdfs:label "Model Tuning"@en ;
+    beam:produce res:tuningResults ;
+    beam:use res:trainingData,
+        res:validationData .
+
+res:testPredictions a beam:Data ;
+    rdfs:label "Test Predictions"@en ;
+    beam:producedBy res:modelEvaluation ;
+    beam:usedBy res:fairnessAnalysis,
+        res:resultsReport .
+
+res:trainingData a beam:Data ;
+    rdfs:label "Training Data"@en ;
+    beam:producedBy res:dataSplit ;
+    beam:usedBy res:finalModelTraining,
+        res:modelTuning .
+
+res:validationData a beam:Data ;
+    rdfs:label "Validation Data"@en ;
+    beam:producedBy res:dataSplit ;
+    beam:usedBy res:finalModelTraining,
+        res:modelTuning .
+
+res:dataSplit a beam:Transform ;
+    rdfs:label "Data Split"@en ;
+    beam:produce res:testData,
+        res:trainingData,
+        res:validationData ;
+    beam:use res:featureTable .
+
+res:finalModelTraining a beam:Train ;
+    rdfs:label "Final Model Training"@en ;
+    beam:produce res:severityModel ;
+    beam:use res:trainingData,
+        res:tuningResults,
+        res:validationData .
+
