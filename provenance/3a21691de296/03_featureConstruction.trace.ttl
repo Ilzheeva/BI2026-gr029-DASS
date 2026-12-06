@@ -1,0 +1,1646 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr029/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_3a21691de296_03_featureConstruction
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Feature Construction"@en ;
+    pplan:correspondsToStep res:featureConstruction ;
+    prov:startedAtTime "2026-12-06T13:59:30+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-06T13:59:30+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.078273"^^xsd:decimal ;
+    prov:used res:exec_3a21691de296_cleanResponses ;
+    prov:wasAssociatedWith res:valeriia_ilzheeva, res:exec_3a21691de296_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en ;
+    rdfs:comment "Feature Construction, target: For each respondent we summed the 14 depression items (answer minus 1, so 0-3 per item and 0-42 in total) and used the DASS-42 cut-offs: normal 0-9, mild 10-13, moderate 14-20, severe 21-27, extremely severe 28 and more. After the cleaning the levels are normal 22.4%, mild 9.7%, moderate 18.0%, severe 16.4%, extremely severe 33.5%, so almost the same as in the raw data. The 14 depression items are not in the feature table, because the target is computed from them."@en ;
+    rdfs:comment "Feature Construction, features: The model gets 28 features. The five Big Five traits come from TIPI (each one is the mean of a normal and a reversed item, as in Gosling et al. 2003). We use the traits and not the 10 single items, because two items measure the same trait. Vocabulary is the number of the 13 real words a respondent knows. Age, education (ordinal 1-4) and family size stay numbers, and english_native is 1 or 0. Gender, urban, married and country are one-hot encoded. The category lists come from the codebook and are fixed in the code. For country we kept the 8 countries with at least 1% of the respondents and put the rest into other. A missing answer gives 0 in all columns of its attribute, and the missing numbers stay NaN for the imputer in the model pipeline. We left out hand and voted, because a support platform would not ask for them."@en ;
+    rdfs:comment "Feature Construction, other columns: The 28 anxiety and stress items are in the table for the comparison in Modeling, but they are not in the main feature list. The columns starting with fair_ (gender, age, country, religion, race, orientation) are only for the Fairness Analysis. Religion, race and orientation are not features, see the note in Data Understanding 2.g. The lists TARGET, FEATURES, COMPARISON_FEATURES and FAIRNESS_ATTRIBUTES say which column belongs to which group. The split should be stratified by depression_level."@en ;
+    rdfs:comment "3.b Steps we considered but did not apply: (1) Scaling and filling missing values. We do them later inside the model pipeline, because they learn from the data and must only see the training data. (2) A stricter or softer invented-word rule (two or more words instead of one). We kept one word, but it is a question for the expert in 2.f. (3) Removing respondents with the same answer to all items, see 2.c. (4) Age groups instead of age in years. Binning would only lose information, the model can work with the number. (5) Oversampling the small class mild. We use a stratified split and macro F1 instead, and Modeling can still use class weights. (6) Answer times as features. They say more about the session than about the person, and a platform would not have them. (7) Major. It is free text with many spellings and 29% missing, so it would need text processing for little gain."@en ;
+    rdfs:comment "3.c Derived attributes: We built the five TIPI traits, the vocabulary score and english_native, and the target itself is derived from the 14 depression items. Other options with low potential: groups of majors (for example STEM, arts, medicine) from the free text, an interaction of emotional stability and gender, and the anxiety and stress scores as sums instead of the 28 single items for the comparison in Modeling. We did not build them now, because Data Understanding showed that emotional stability carries most of the signal."@en ;
+    rdfs:comment "3.d External data (hypothetical): (1) Country data, for example unemployment, income or the depression prevalence per country from the WHO or the World Bank. It could explain part of the difference between Malaysia and the US, but country is often unknown or wrong (IP address). (2) The date of the test, to check effects of the season or of exam periods. It is not in the file. (3) Data from the platform itself, for example how often a user logs in or what they write in the chat. This could help a lot, but it needs consent and raises privacy questions. (4) A clinical check (for example an interview or the PHQ-9) for some users, to see how well the DASS levels match a real diagnosis."@en .
+
+res:exec_3a21691de296_featureTable
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:featureTable ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction ;
+    prov:wasDerivedFrom res:exec_3a21691de296_cleanResponses ;
+    prov:generatedAtTime "2026-12-06T13:59:30+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_3a21691de296_featureTable_records ;
+    sc:sha256 "0faf432830e310490187a2a4b0b745a8bf87715bb076032d188c9a66ff618293" .
+
+res:exec_3a21691de296_featureTable_records
+    a cr:RecordSet ;
+    cr:field res:exec_3a21691de296_featureTable_field_extraversion, res:exec_3a21691de296_featureTable_field_agreeableness, res:exec_3a21691de296_featureTable_field_conscientiousness, res:exec_3a21691de296_featureTable_field_emotional_stability, res:exec_3a21691de296_featureTable_field_openness, res:exec_3a21691de296_featureTable_field_vocabulary, res:exec_3a21691de296_featureTable_field_age, res:exec_3a21691de296_featureTable_field_education, res:exec_3a21691de296_featureTable_field_familysize, res:exec_3a21691de296_featureTable_field_english_native, res:exec_3a21691de296_featureTable_field_gender_male, res:exec_3a21691de296_featureTable_field_gender_female, res:exec_3a21691de296_featureTable_field_gender_other, res:exec_3a21691de296_featureTable_field_urban_rural, res:exec_3a21691de296_featureTable_field_urban_suburban, res:exec_3a21691de296_featureTable_field_urban_urban, res:exec_3a21691de296_featureTable_field_married_never, res:exec_3a21691de296_featureTable_field_married_currently, res:exec_3a21691de296_featureTable_field_married_previously, res:exec_3a21691de296_featureTable_field_country_MY, res:exec_3a21691de296_featureTable_field_country_US, res:exec_3a21691de296_featureTable_field_country_GB, res:exec_3a21691de296_featureTable_field_country_CA, res:exec_3a21691de296_featureTable_field_country_ID, res:exec_3a21691de296_featureTable_field_country_PH, res:exec_3a21691de296_featureTable_field_country_AU, res:exec_3a21691de296_featureTable_field_country_IN, res:exec_3a21691de296_featureTable_field_country_other, res:exec_3a21691de296_featureTable_field_Q2A, res:exec_3a21691de296_featureTable_field_Q4A, res:exec_3a21691de296_featureTable_field_Q7A, res:exec_3a21691de296_featureTable_field_Q9A, res:exec_3a21691de296_featureTable_field_Q15A, res:exec_3a21691de296_featureTable_field_Q19A, res:exec_3a21691de296_featureTable_field_Q20A, res:exec_3a21691de296_featureTable_field_Q23A, res:exec_3a21691de296_featureTable_field_Q25A, res:exec_3a21691de296_featureTable_field_Q28A, res:exec_3a21691de296_featureTable_field_Q30A, res:exec_3a21691de296_featureTable_field_Q36A, res:exec_3a21691de296_featureTable_field_Q40A, res:exec_3a21691de296_featureTable_field_Q41A, res:exec_3a21691de296_featureTable_field_Q1A, res:exec_3a21691de296_featureTable_field_Q6A, res:exec_3a21691de296_featureTable_field_Q8A, res:exec_3a21691de296_featureTable_field_Q11A, res:exec_3a21691de296_featureTable_field_Q12A, res:exec_3a21691de296_featureTable_field_Q14A, res:exec_3a21691de296_featureTable_field_Q18A, res:exec_3a21691de296_featureTable_field_Q22A, res:exec_3a21691de296_featureTable_field_Q27A, res:exec_3a21691de296_featureTable_field_Q29A, res:exec_3a21691de296_featureTable_field_Q32A, res:exec_3a21691de296_featureTable_field_Q33A, res:exec_3a21691de296_featureTable_field_Q35A, res:exec_3a21691de296_featureTable_field_Q39A, res:exec_3a21691de296_featureTable_field_fair_gender, res:exec_3a21691de296_featureTable_field_fair_age, res:exec_3a21691de296_featureTable_field_fair_country, res:exec_3a21691de296_featureTable_field_fair_religion, res:exec_3a21691de296_featureTable_field_fair_race, res:exec_3a21691de296_featureTable_field_fair_orientation, res:exec_3a21691de296_featureTable_field_depression_level .
+
+res:exec_3a21691de296_featureTable_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "34404"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_extraversion
+    a cr:Field ;
+    sc:name "extraversion" ;
+    cr:dataType sc:Float .
+
+res:exec_3a21691de296_featureTable_field_extraversion_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_extraversion ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "594"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_extraversion_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_extraversion ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_extraversion_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_extraversion ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "3.4644631765749776"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_agreeableness
+    a cr:Field ;
+    sc:name "agreeableness" ;
+    cr:dataType sc:Float .
+
+res:exec_3a21691de296_featureTable_field_agreeableness_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_agreeableness ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "697"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_agreeableness_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_agreeableness ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_agreeableness_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_agreeableness ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "4.563443795057406"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_conscientiousness
+    a cr:Field ;
+    sc:name "conscientiousness" ;
+    cr:dataType sc:Float .
+
+res:exec_3a21691de296_featureTable_field_conscientiousness_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_conscientiousness ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "767"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_conscientiousness_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_conscientiousness ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_conscientiousness_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_conscientiousness ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "4.216339150340399"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_emotional_stability
+    a cr:Field ;
+    sc:name "emotional_stability" ;
+    cr:dataType sc:Float .
+
+res:exec_3a21691de296_featureTable_field_emotional_stability_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_emotional_stability ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "520"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_emotional_stability_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_emotional_stability ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_emotional_stability_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_emotional_stability ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "3.220384252154409"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_openness
+    a cr:Field ;
+    sc:name "openness" ;
+    cr:dataType sc:Float .
+
+res:exec_3a21691de296_featureTable_field_openness_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_openness ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "587"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_openness_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_openness ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_openness_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_openness ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "4.565928379217553"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_vocabulary
+    a cr:Field ;
+    sc:name "vocabulary" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_vocabulary_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_vocabulary ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_vocabulary_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_vocabulary ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "14"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_vocabulary_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_vocabulary ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "6.64739565166841"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_age
+    a cr:Field ;
+    sc:name "age" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "71"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "23.29708754795954"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_education
+    a cr:Field ;
+    sc:name "education" ;
+    cr:dataType sc:Float .
+
+res:exec_3a21691de296_featureTable_field_education_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_education ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "425"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_education_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_education ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_education_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_education ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.5490744283233764"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_familysize
+    a cr:Field ;
+    sc:name "familysize" ;
+    cr:dataType sc:Float .
+
+res:exec_3a21691de296_featureTable_field_familysize_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_familysize ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "942"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_familysize_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_familysize ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "18"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_familysize_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_familysize ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "3.6476002629848785"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_english_native
+    a cr:Field ;
+    sc:name "english_native" ;
+    cr:dataType sc:Float .
+
+res:exec_3a21691de296_featureTable_field_english_native_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_english_native ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "47"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_english_native_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_english_native ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_english_native_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_english_native ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.33693279389935094"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_male
+    a cr:Field ;
+    sc:name "gender_male" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_gender_male_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_male ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_male_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_male ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_male_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_male ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.21355074991280085"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_female
+    a cr:Field ;
+    sc:name "gender_female" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_gender_female_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_female ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_female_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_female ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_female_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_female ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.7718869898848971"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_other
+    a cr:Field ;
+    sc:name "gender_other" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_gender_other_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_other ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_other_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_other ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_gender_other_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_gender_other ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.012818276944541332"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_rural
+    a cr:Field ;
+    sc:name "urban_rural" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_urban_rural_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_rural ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_rural_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_rural ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_rural_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_rural ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.2092489245436577"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_suburban
+    a cr:Field ;
+    sc:name "urban_suburban" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_urban_suburban_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_suburban ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_suburban_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_suburban ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_suburban_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_suburban ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.32821764911056855"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_urban
+    a cr:Field ;
+    sc:name "urban_urban" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_urban_urban_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_urban ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_urban_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_urban ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_urban_urban_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_urban_urban ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.45273805371468434"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_never
+    a cr:Field ;
+    sc:name "married_never" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_married_never_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_never ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_never_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_never ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_never_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_never ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.862922915940007"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_currently
+    a cr:Field ;
+    sc:name "married_currently" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_married_currently_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_currently ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_currently_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_currently ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_currently_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_currently ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.10713870480176724"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_previously
+    a cr:Field ;
+    sc:name "married_previously" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_married_previously_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_previously ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_previously_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_previously ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_married_previously_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_married_previously ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.024648296709684922"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_MY
+    a cr:Field ;
+    sc:name "country_MY" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_MY_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_MY ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_MY_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_MY ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_MY_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_MY ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.5715033135681897"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_US
+    a cr:Field ;
+    sc:name "country_US" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_US_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_US ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_US_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_US ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_US_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_US ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.18489129171026625"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_GB
+    a cr:Field ;
+    sc:name "country_GB" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_GB_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_GB ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_GB_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_GB ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_GB_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_GB ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.02743866992210208"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_CA
+    a cr:Field ;
+    sc:name "country_CA" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_CA_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_CA ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_CA_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_CA ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_CA_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_CA ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.022962446227182885"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_ID
+    a cr:Field ;
+    sc:name "country_ID" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_ID_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_ID ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_ID_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_ID ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_ID_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_ID ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.02342750842925241"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_PH
+    a cr:Field ;
+    sc:name "country_PH" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_PH_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_PH ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_PH_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_PH ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_PH_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_PH ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.01892221834670387"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_AU
+    a cr:Field ;
+    sc:name "country_AU" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_AU_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_AU ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_AU_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_AU ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_AU_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_AU ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.014126264387861876"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_IN
+    a cr:Field ;
+    sc:name "country_IN" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_IN_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_IN ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_IN_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_IN ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_IN_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_IN ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.011713754214626206"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_other
+    a cr:Field ;
+    sc:name "country_other" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_country_other_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_other ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_other_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_other ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_country_other_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_country_other ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.11149866294616904"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q2A
+    a cr:Field ;
+    sc:name "Q2A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q2A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q2A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q2A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q2A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q2A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q2A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.1649808161841646"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q4A
+    a cr:Field ;
+    sc:name "Q4A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q4A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q4A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q4A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q4A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q4A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q4A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.929078014184397"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q7A
+    a cr:Field ;
+    sc:name "Q7A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q7A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q7A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q7A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q7A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q7A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q7A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.9005929543076387"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q9A
+    a cr:Field ;
+    sc:name "Q9A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q9A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q9A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q9A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q9A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q9A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q9A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.6648064178583883"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q15A
+    a cr:Field ;
+    sc:name "Q15A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q15A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q15A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q15A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q15A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q15A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q15A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.803947215440065"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q19A
+    a cr:Field ;
+    sc:name "Q19A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q19A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q19A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q19A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q19A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q19A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q19A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.9270143006627136"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q20A
+    a cr:Field ;
+    sc:name "Q20A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q20A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q20A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q20A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q20A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q20A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q20A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.317986280665039"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q23A
+    a cr:Field ;
+    sc:name "Q23A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q23A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q23A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q23A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q23A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q23A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q23A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.5391524241367283"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q25A
+    a cr:Field ;
+    sc:name "Q25A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q25A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q25A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q25A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q25A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q25A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q25A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.160475526101616"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q28A
+    a cr:Field ;
+    sc:name "Q28A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q28A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q28A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q28A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q28A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q28A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q28A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.194715730728985"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q30A
+    a cr:Field ;
+    sc:name "Q30A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q30A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q30A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q30A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q30A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q30A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q30A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.389257063132194"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q36A
+    a cr:Field ;
+    sc:name "Q36A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q36A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q36A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q36A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q36A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q36A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q36A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.267003836763167"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q40A
+    a cr:Field ;
+    sc:name "Q40A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q40A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q40A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q40A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q40A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q40A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q40A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.6494593651900944"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q41A
+    a cr:Field ;
+    sc:name "Q41A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q41A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q41A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q41A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q41A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q41A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q41A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.9392803162422974"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q1A
+    a cr:Field ;
+    sc:name "Q1A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q1A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q1A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q1A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q1A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q1A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q1A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.6224566910824323"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q6A
+    a cr:Field ;
+    sc:name "Q6A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q6A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q6A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q6A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q6A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q6A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q6A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.535024997093361"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q8A
+    a cr:Field ;
+    sc:name "Q8A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q8A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q8A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q8A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q8A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q8A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q8A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.458522264852924"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q11A
+    a cr:Field ;
+    sc:name "Q11A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q11A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q11A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q11A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q11A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q11A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q11A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.8092082316009765"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q12A
+    a cr:Field ;
+    sc:name "Q12A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q12A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q12A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q12A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q12A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q12A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q12A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.4068712940355774"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q14A
+    a cr:Field ;
+    sc:name "Q14A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q14A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q14A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q14A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q14A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q14A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q14A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.5732472968259503"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q18A
+    a cr:Field ;
+    sc:name "Q18A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q18A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q18A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q18A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q18A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q18A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q18A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.4768340890594116"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q22A
+    a cr:Field ;
+    sc:name "Q22A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q22A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q22A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q22A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q22A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q22A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q22A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.320340658063016"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q27A
+    a cr:Field ;
+    sc:name "Q27A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q27A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q27A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q27A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q27A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q27A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q27A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.6044645971398674"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q29A
+    a cr:Field ;
+    sc:name "Q29A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q29A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q29A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q29A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q29A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q29A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q29A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.6523369375653996"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q32A
+    a cr:Field ;
+    sc:name "Q32A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q32A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q32A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q32A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q32A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q32A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q32A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.4354726194628533"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q33A
+    a cr:Field ;
+    sc:name "Q33A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q33A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q33A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q33A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q33A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q33A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q33A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.394227415416812"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q35A
+    a cr:Field ;
+    sc:name "Q35A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q35A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q35A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q35A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q35A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q35A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q35A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.288135100569701"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q39A
+    a cr:Field ;
+    sc:name "Q39A" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_Q39A_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q39A ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q39A_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q39A ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_Q39A_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_Q39A ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.4313161260318568"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_gender
+    a cr:Field ;
+    sc:name "fair_gender" ;
+    cr:dataType sc:Text .
+
+res:exec_3a21691de296_featureTable_field_fair_gender_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_gender ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "60"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_gender_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_gender ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_age
+    a cr:Field ;
+    sc:name "fair_age" ;
+    cr:dataType sc:Integer .
+
+res:exec_3a21691de296_featureTable_field_fair_age_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_age ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_age_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_age ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "71"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_age_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_age ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "23.29708754795954"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_country
+    a cr:Field ;
+    sc:name "fair_country" ;
+    cr:dataType sc:Text .
+
+res:exec_3a21691de296_featureTable_field_fair_country_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_country ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "465"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_country_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_country ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "140"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_religion
+    a cr:Field ;
+    sc:name "fair_religion" ;
+    cr:dataType sc:Text .
+
+res:exec_3a21691de296_featureTable_field_fair_religion_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_religion ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "307"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_religion_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_religion ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_race
+    a cr:Field ;
+    sc:name "fair_race" ;
+    cr:dataType sc:Text .
+
+res:exec_3a21691de296_featureTable_field_fair_race_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_race ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_race_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_race ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "7"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_orientation
+    a cr:Field ;
+    sc:name "fair_orientation" ;
+    cr:dataType sc:Text .
+
+res:exec_3a21691de296_featureTable_field_fair_orientation_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_orientation ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "2865"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_fair_orientation_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_fair_orientation ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_depression_level
+    a cr:Field ;
+    sc:name "depression_level" ;
+    cr:dataType sc:Text .
+
+res:exec_3a21691de296_featureTable_field_depression_level_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_depression_level ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
+res:exec_3a21691de296_featureTable_field_depression_level_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_3a21691de296_featureTable_field_depression_level ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "5"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_3a21691de296_03_featureConstruction .
+
